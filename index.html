@@ -1,32 +1,57 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pag'Laafi</title>
 <style>
-*{box-sizing:border-box;font-family:-apple-system,Arial}
-body{margin:0;background:#fff5f8;color:#5b2333}
-header{background:linear-gradient(135deg,#ff5c8a,#ff8fab);color:#fff;padding:28px 20px;border-radius:0 0 28px 28px;text-align:center}
-h1{margin:0;font-size:34px}
-main{max-width:520px;margin:auto;padding:16px}
-.card{background:#fff;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #0001}
-label{font-weight:700;display:block;margin-top:12px}
-input{width:100%;padding:13px;border:2px solid #ffd6e0;border-radius:12px;font-size:16px;margin-top:6px}
-button{width:100%;padding:15px;border:0;border-radius:14px;background:#ff5c8a;color:#fff;font-size:17px;font-weight:800;margin-top:16px}
-.big{font-size:42px;font-weight:900;color:#ff5c8a;text-align:center}
-.center{text-align:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.box{background:#fff0f4;border-radius:14px;padding:12px;text-align:center}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
-.day{padding:10px 0;border-radius:50%;background:#fff0f4}
-.period{background:#ff5c8a;color:#fff;font-weight:800}
-.fertile{background:#cdb4ff}.ovul{background:#7b2cbf;color:#fff;font-weight:800}
-.today{outline:3px solid #ffb703}
-.tag{display:inline-block;background:#ffe5ec;padding:8px 12px;border-radius:20px;margin:4px}
-.tag.on{background:#ff5c8a;color:#fff}small{color:#8a5a68}
-</style></head><body>
-<header><h1>🌸 Pag'Laafi</h1><p>Ton compagnon santé, en toute discrétion</p></header>
+body{font-family:Arial,sans-serif;margin:0;background:linear-gradient(135deg,#ffe4ec,#fff5f7);color:#5a2a3a}
+header{background:#e75480;color:white;text-align:center;padding:30px 15px}
+header h1{margin:0;font-size:32px}
+header p{margin:8px 0 0}
+main{max-width:500px;margin:25px auto;padding:0 15px}
+.card{background:white;border-radius:20px;padding:25px;box-shadow:0 5px 20px rgba(0,0,0,.1)}
+h2{color:#e75480;margin-top:0}
+label{display:block;margin-top:18px;font-weight:bold}
+input{width:100%;padding:13px;margin-top:7px;border:2px solid #f3b8ca;border-radius:12px;font-size:16px;box-sizing:border-box}
+button{width:100%;margin-top:25px;padding:15px;border:none;border-radius:12px;background:#e75480;color:white;font-size:17px;font-weight:bold}
+#result{margin-top:22px;background:#fff0f5;border-radius:15px;padding:18px;line-height:1.7;display:none}
+footer{text-align:center;padding:25px;color:#9a6a78;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌸 Pag'Laafi</h1>
+<p>Ton compagnon bien-être</p>
+</header>
 <main>
-<div class="card"><h2>Mes règles</h2>
-<label>Premier jour des dernières règles</label><input type="date" id="last">
-<label>Durée du cycle (jours)</label><input type="number" id="cycle" value="28" min="20" max="45">
-<label>Durée des règles (jours)</label><input type="number" id="dur" value="5" min="2" max="10">
-<button onclick="save()">Enregistrer</button></div>
+<div class="card">
+<h2>Mes règles</h2>
+<p>Note le premier jour de tes dernières règles pour estimer les prochaines.</p>
+<label>Date de début</label>
+<input type="date" id="start">
+<label>Durée du cycle (jours)</label>
+<input type="number" id="cycle" value="28" min="20" max="45">
+<button onclick="calculer()">Calculer</button>
+<div id="result"></div>
+</div>
+</main>
+<footer>Pag'Laafi 🌸 Prends soin de toi</footer>
+<script>
+function formatDate(d){return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function calculer(){
+const start=document.getElementById('start').value;
+const cycle=parseInt(document.getElementById('cycle').value);
+const result=document.getElementById('result');
+if(!start){alert('Choisis la date de début');return}
+let debut=new Date(start);
+let prochaines=new Date(debut);prochaines.setDate(prochaines.getDate()+cycle);
+let ovulation=new Date(prochaines);ovulation.setDate(ovulation.getDate()-14);
+let fertileDebut=new Date(ovulation);fertileDebut.setDate(fertileDebut.getDate()-5);
+let fertileFin=new Date(ovulation);fertileFin.setDate(fertileFin.getDate()+1);
+result.style.display='block';
+result.innerHTML='🩸 <b>Prochaines règles :</b><br>'+formatDate(prochaines)+'<br><br>🥚 <b>Ovulation estimée :</b><br>'+formatDate(ovulation)+'<br><br>🌸 <b>Période fertile :</b><br>du '+formatDate(fertileDebut)+'<br>au '+formatDate(fertileFin);
+}
+</script>
+</body>
+</html>
